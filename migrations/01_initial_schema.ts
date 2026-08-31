@@ -1,4 +1,4 @@
-﻿import { Kysely, sql } from 'kysely';
+import { Kysely, sql } from 'kysely';
 
 export async function up(db: Kysely<any>): Promise<void> {
   // 1. Users
@@ -10,8 +10,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('password_hash', 'varchar(255)')
     .addColumn('google_id', 'varchar(255)', (col) => col.unique())
     .addColumn('avatar_url', 'text')
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
-    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
+    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .execute();
 
   // 2. Workspaces
@@ -21,7 +21,7 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('owner_id', 'varchar(36)', (col) => col.references('users.id').onDelete('cascade').notNull())
     .addColumn('name', 'varchar(255)', (col) => col.notNull())
     .addColumn('slug', 'varchar(255)', (col) => col.notNull().unique())
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .execute();
 
   // 3. Pages
@@ -34,8 +34,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('status', 'varchar(20)', (col) => col.defaultTo('DRAFT').notNull())
     .addColumn('preview_token', 'varchar(64)', (col) => col.unique())
     .addColumn('theme_json', 'jsonb', (col) => col.defaultTo('{}').notNull())
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
-    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
+    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .addUniqueConstraint('unique_workspace_slug', ['workspace_id', 'slug'])
     .execute();
 
@@ -54,8 +54,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('compare_at_price', 'numeric(10, 2)')
     .addColumn('min_qty', 'integer', (col) => col.defaultTo(1).notNull())
     .addColumn('max_qty', 'integer')
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
-    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
+    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .execute();
 
   // 5. Product Images
@@ -165,8 +165,8 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('delivery_fee', 'numeric(10, 2)', (col) => col.defaultTo(0).notNull())
     .addColumn('final_total', 'numeric(10, 2)', (col) => col.notNull())
     .addColumn('tracking_number', 'varchar(100)')
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
-    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
+    .addColumn('updated_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .execute();
 
   await db.schema
@@ -193,7 +193,7 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('event_type', 'varchar(50)', (col) => col.notNull())
     .addColumn('visitor_id', 'varchar(100)')
     .addColumn('metadata_json', 'jsonb', (col) => col.defaultTo('{}').notNull())
-    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sqlCURRENT_TIMESTAMP).notNull())
+    .addColumn('created_at', 'timestamptz', (col) => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
     .execute();
 
   await db.schema

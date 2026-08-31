@@ -1,4 +1,4 @@
-﻿import { Migrator, FileMigrationProvider } from 'kysely';
+import { Migrator, FileMigrationProvider } from 'kysely';
 import { db } from '../src/lib/db';
 import * as path from 'path';
 import { promises as fs } from 'fs';
@@ -17,14 +17,14 @@ async function migrateToLatest() {
 
   results?.forEach((it) => {
     if (it.status === 'Success') {
-      console.log([Migration SUCCESS]   executed successfully.);
+      console.log(`[Migration SUCCESS] "${it.migrationName}" executed successfully.`);
     } else if (it.status === 'Error') {
-      console.error([Migration FAILED]  failed to execute.);
+      console.error(`[Migration FAILED] "${it.migrationName}" failed to execute.`);
     }
   });
 
   if (error) {
-    console.error('Failed to run database migrations:', error);
+    console.error('Failed to run database migrations: ', error);
     process.exit(1);
   }
 
