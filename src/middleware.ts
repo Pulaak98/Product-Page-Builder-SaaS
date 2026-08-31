@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
 
 const PUBLIC_PATHS = [
@@ -27,7 +27,11 @@ export function middleware(req: NextRequest) {
   const session = token ? verifySessionToken(token) : null;
 
   if (!session) {
-    // Redirect unauthenticated user to login page
+    // If request is to an API route, return JSON 401 Unauthorized error
+    if (pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'Unauthorized. Please login to access this endpoint.' }, { status: 401 });
+    }
+    // Redirect unauthenticated HTML page requests to login page
     const loginUrl = new URL('/login', req.url);
     return NextResponse.redirect(loginUrl);
   }
