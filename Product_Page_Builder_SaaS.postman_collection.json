@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "product-page-builder-saas-day1",
+    "name": "Product Page Builder SaaS - Day 1 Backend APIs",
+    "description": "Complete Postman Collection for Day 1 Backend endpoints including Auth, Google OAuth, Workspace Metrics, and Page CRUD APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/signup",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Google OAuth 2.0",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"googleId\": \"google-uid-1001\",\n  \"email\": \"john.google@example.com\",\n  \"name\": \"John Google\",\n  \"avatarUrl\": \"https://lh3.googleusercontent.com/a/dummy-avatar\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/google",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "google"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john.doe@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/forgot-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "forgot-password"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Logout",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:3000/api/auth/logout",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "logout"]
+        }
+      }
+    },
+    {
+      "name": "Workspace - Metrics Overview",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/workspace/metrics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "workspace", "metrics"]
+        }
+      }
+    },
+    {
+      "name": "Pages - List Pages",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/pages?search=&status=",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "pages"],
+          "query": [
+            { "key": "search", "value": "" },
+            { "key": "status", "value": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pages - Create Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Smart Watch Promo Page\",\n  \"slug\": \"smart-watch-promo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/pages",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "pages"]
+        }
+      }
+    },
+    {
+      "name": "Pages - Delete Page by ID (Replace TARGET_PAGE_ID)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/api/pages/TARGET_PAGE_ID",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "pages", "TARGET_PAGE_ID"]
+        }
+      }
+    }
+  ]
+}
