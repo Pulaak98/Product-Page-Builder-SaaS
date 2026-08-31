@@ -55,7 +55,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"googleId\": \"google-uid-1001\",\n  \"email\": \"john.google@example.com\",\n  \"name\": \"John Google\",\n  \"avatarUrl\": "https://lh3.googleusercontent.com/a/dummy-avatar"\n}"
+          "raw": "{\n  \"googleId\": \"google-uid-1001\",\n  \"email\": \"john.google@example.com\",\n  \"name\": \"John Google\",\n  \"avatarUrl\": \"https://lh3.googleusercontent.com/a/dummy-avatar\"\n}"
         },
         "url": {
           "raw": "http://localhost:3000/api/auth/google",
