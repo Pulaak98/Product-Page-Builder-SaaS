@@ -50,6 +50,7 @@ async function verifyDay1Backend() {
       slug: 'test-landing-page',
       status: 'PUBLISHED',
       preview_token: previewToken,
+      theme_json: '{}',
     }).execute();
 
     await db.insertInto('products').values({
@@ -58,6 +59,8 @@ async function verifyDay1Backend() {
       workspace_id: workspaceId,
       name: 'Test Landing Page Product',
       base_price: 49.99,
+      currency: 'USD',
+      min_qty: 1,
     }).execute();
 
     const fetchedPage = await db.selectFrom('pages').selectAll().where('id', '=', pageId).executeTakeFirst();
@@ -76,6 +79,7 @@ async function verifyDay1Backend() {
       page_id: pageId,
       event_type: 'page_view',
       visitor_id: 'visitor-101',
+      metadata_json: '{}',
     }).execute();
 
     await db.insertInto('orders').values({
@@ -89,6 +93,10 @@ async function verifyDay1Backend() {
       customer_city: 'Dhaka',
       final_total: 49.99,
       subtotal: 49.99,
+      status: 'NEW',
+      qty_discount: 0,
+      coupon_discount: 0,
+      delivery_fee: 0,
     }).execute();
 
     const pageCount = await db.selectFrom('pages').where('workspace_id', '=', workspaceId).execute();
